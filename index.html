@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Learning Guide: Unit 1 &amp; Unit 2</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --u1: #2563eb;
+      --u1-bg: #eff6ff;
+      --u2: #0d9488;
+      --u2-bg: #f0fdfa;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    nav .brand { font-weight: 700; font-size: 1.05rem; }
+    nav .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    nav a:hover { background: #1e293b; color: #fff; }
+
+    .container { max-width: 1000px; margin: 0 auto; padding: 24px 16px 60px; }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8, #0f766e);
+      color: #fff;
+      padding: 36px 28px;
+      border-radius: 16px;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: 1.9rem; margin-bottom: 10px; }
+    .hero-meta {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.25);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    /* Unit Cards */
+    .unit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .unit-header {
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--border);
+    }
+    .u1-title { color: var(--u1); font-size: 1.5rem; }
+    .u2-title { color: var(--u2); font-size: 1.5rem; }
+
+    h3 {
+      margin: 20px 0 10px;
+      font-size: 1.15rem;
+      color: #1e293b;
+    }
+    .box-info {
+      background: var(--u1-bg);
+      border-left: 4px solid var(--u1);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+    .u2 .box-info {
+      background: var(--u2-bg);
+      border-left-color: var(--u2);
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .formula-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.93rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th { background: #f8fafc; }
+
+    /* Quiz Section */
+    .quiz-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fafafa;
+    }
+    .quiz-item p { font-weight: 600; margin-bottom: 10px; }
+    .quiz-item label {
+      display: block;
+      padding: 6px 10px;
+      margin-bottom: 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+    }
+    .quiz-item label:hover { background: #f1f5f9; }
+    .btn-submit {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .btn-submit:hover { background: #1d4ed8; }
+    #quiz-result {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      display: none;
+    }
+    .feedback { margin-top: 8px; font-size: 0.9rem; font-weight: 600; }
+    .correct { color: #15803d; }
+    .wrong { color: #b91c1c; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION MENU -->
+  <nav>
+    <div class="brand">English Wajib Study Guide</div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#unit1">Unit 1: Outstanding People</a>
+      <a href="#unit2">Unit 2: Survival</a>
+      <a href="#quiz">Practice Quiz</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- HOME / HERO SECTION -->
+    <section id="home" class="hero">
+      <span class="badge">Subject: Bahasa Inggris Wajib</span>
+      <h1>Interactive Learning Guide: Textbook Unit 1 &amp; Unit 2</h1>
+      <p>Digital study summary covering Topic Overview, Grammar Focus, Key Vocabulary, and Interactive Practice Quiz.</p>
+      <div class="hero-meta">
+        <div><strong>Class:</strong> [ISI KELAS KAMU, misal: XI IPA 2]</div>
+        <div><strong>Student / Group:</strong> [ISI NAMA KAMU / KELOMPOK]</div>
+        <div><strong>Submission Date:</strong> 13 December 2026</div>
+      </div>
+    </section>
+
+    <!-- UNIT 1 SECTION -->
+    <section id="unit1" class="unit-card u1">
+      <div class="unit-header">
+        <h2 class="u1-title">Unit 1: Outstanding People</h2>
+        <p style="color: var(--muted);">Lessons 1A – 1D[span_0](start_span)[span_0](end_span)</p>
+      </div>
+
+      <h3>1. Topic &amp; Theme Overview</h3>
+      <div class="box-info">
+        <p><strong>Main Theme:</strong> Discussing famous people, people we admire, overcoming challenges, explaining what to do, and writing an article[span_1](start_span)[span_1](end_span).</p>
+        <p style="margin-top:6px;">[TAMBAHKAN RINGKASAN SINGKAT TEMA UNIT 1 DARI BUKU PAKET KAMU DI SINI]</p>
+      </div>
+
+      <h3>2. Grammar Focus: Review of Tenses &amp; Questions</h3>
+      <p>[JELASKAN ATURAN PENGGUNAAN DAN TIME MARKERS DARI BUKU PAKET DI SINI]</p>
+      <div class="formula-grid">
+        <div class="formula-item">
+          <strong>(+) Affirmative:</strong><br />
+          [Tulis rumus kalimat positif di sini]
+        </div>
+        <div class="formula-item">
+          <strong>(-) Negative:</strong><br />
+          [Tulis rumus kalimat negatif di sini]
+        </div>
+        <div class="formula-item">
+          <strong>(?) Interrogative:</strong><br />
+          [Tulis rumus kalimat tanya di sini]
+        </div>
+      </div>
+      <p><strong>Original Example Sentences (Minimal 3):</strong></p>
+      <ol style="margin-left: 20px; margin-bottom: 14px;">
+        <li>[Contoh kalimat 1 buatanmu sendiri]</li>
+        <li>[Contoh kalimat 2 buatanmu sendiri]</li>
+        <li>[Contoh kalimat 3 buatanmu sendiri]</li>
+      </ol>
+
+      <h3>3. Key Vocabulary (10–15 Items)</h3>
+      <p style="font-size: 0.9rem; color: var(--muted);">Focus: Character adjectives, Trying and succeeding, &amp; Wordpower: <em>make</em>[span_2](start_span)[span_2](end_span)</p>
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Vocabulary</th>
+            <th>Meaning</th>
+            <th>Context Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>[Kata 1]</td><td>[Arti]</td><td>[Contoh kalimat]</td></tr>
+          <tr><td>2</td><td>[Kata 2]</td><td>[Arti]</td><td>[Contoh kalimat]</td></tr>
+          <tr><td>3</td><td>[Kata 3]</td><td>[Arti]</td><td>[Contoh kalimat]</td></tr>
+          <tr><td>4</td><td>[Kata 4]</td><td>[Arti]</td><td>[Contoh kalimat]</td></tr>
+          <tr><td>5</td><td>[Kata 5]</td><td>[Arti]</td><td>[Contoh kalimat]</td></tr>
+          <tr><td>6</td><td>[Kata 6]</td><td>[Arti]</td><td>[Contoh kalimat]</td></tr>
+          <tr><td>7</td><td>[Kata 7]</td><td>[Arti]</td><td>[Contoh kalimat]</td></tr>
+          <tr><td>8</td><td>[Kata 8]</td><td>[Arti]</td><td>[Contoh kalimat]</td></tr>
+          <tr><td>9</td><td>[Kata 9]</td><td>[Arti]</td><td>[Contoh kalimat]</td></tr>
+          <tr><td>10</td><td>[Kata 10]</td><td>[Arti]</td><td>[Contoh kalimat]</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- UNIT 2 SECTION -->
+    <section id="unit2" class="unit-card u2">
+      <div class="unit-header">
+        <h2 class="u2-title">Unit 2: Survival</h2>
+        <p style="color: var(--muted);">Lessons 2A – 2D[span_3](start_span)[span_3](end_span)</p>
+      </div>
+
+      <h3>1. Topic &amp; Theme Overview</h3>
+      <div class="box-info">
+        <p><strong>Main Theme:</strong> Coping with natural disasters, discussing dangerous situations, giving advice on avoiding danger, giving/responding to compliments, and writing guidelines in a leaflet[span_4](start_span)[span_4](end_span).</p>
+        <p style="margin-top:6px;">[TAMBAHKAN RINGKASAN SINGKAT TEMA UNIT 2 DARI BUKU PAKET KAMU DI SINI]</p>
+      </div>
+
+      <h3>2. Grammar Focus: Narrative Tenses, Future Time Clauses &amp; Conditionals</h3>
+      <p>[JELASKAN ATURAN PENGGUNAAN DAN TIME MARKERS DARI BUKU PAKET DI SINI]</p>
+      <div class="formula-grid">
+        <div class="formula-item">
+          <strong>(+) Affirmative:</strong><br />
+          [Tulis rumus kalimat positif di sini]
+        </div>
+        <div class="formula-item">
+          <strong>(-) Negative:</strong><br />
+          [Tulis rumus kalimat negatif di sini]
+        </div>
+        <div class="formula-item">
+          <strong>(?) Interrogative:</strong><br />
+          [Tulis rumus kalimat tanya di sini]
+        </div>
+      </div>
+      <p><strong>Original Example Sentences (Minimal 3):</strong></p>
+      <ol style="margin-left: 20px; margin-bottom: 14px;">
+        <li>[Contoh kalimat 1 buatanmu sendiri]</li>
+        <li>[Contoh kalimat 2 buatanmu sendiri]</li>
+        <li>[Contoh kalimat 3 buatanmu sendiri]</li>
+      </ol>
+
+      <h3>3. Key Vocabulary (10–15 Items)</h3>
+      <p style="font-size: 0.9rem; color: var(--muted);">Focus: Expressions with <em>get</em>, Animals and the environment, &amp; Wordpower: <em>face</em>[span_5](start_span)[span_5](end_span)</p>
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Vocabulary</th>
+            <th>Meaning</th>
+            <th>Context Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>[Kata 1]</td><td>[Arti]</td><td>[Contoh kalimat]</td></tr>
+          <tr><td>2</td><td>[Kata 2]</td><td>[Arti]</td><td>[Contoh kalimat]</td></tr>
+          <tr><td>3</td><td>[Kata 3]</td><td>[Arti]</td><td>[Contoh kalimat]</td></tr>
+          <tr><td>4</td><td>[Kata 4]</td><td>[Arti]</td><td>[Contoh kalimat]</td></tr>
+          <tr><td>5</td><td>[Kata 5]</td><td>[Arti]</td><td>[Contoh kalimat]</td></tr>
+          <tr><td>6</td><td>[Kata 6]</td><td>[Arti]</td><td>[Contoh kalimat]</td></tr>
+          <tr><td>7</td><td>[Kata 7]</td><td>[Arti]</td><td>[Contoh kalimat]</td></tr>
+          <tr><td>8</td><td>[Kata 8]</td><td>[Arti]</td><td>[Contoh kalimat]</td></tr>
+          <tr><td>9</td><td>[Kata 9]</td><td>[Arti]</td><td>[Contoh kalimat]</td></tr>
+          <tr><td>10</td><td>[Kata 10]</td><td>[Arti]</td><td>[Contoh kalimat]</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- INTERACTIVE PRACTICE QUIZ (10 QUESTIONS: 5 UNIT 1 + 5 UNIT 2) -->
+    <section id="quiz" class="unit-card">
+      <div class="unit-header">
+        <h2 style="color: #0f172a; font-size: 1.5rem;">Interactive Practice Quiz (10 Questions)</h2>
+        <p style="color: var(--muted);">5 Questions from Unit 1 &amp; 5 Questions from Unit 2</p>
+      </div>
+
+      <div id="quiz-container"></div>
+
+      <button type="button" class="btn-submit" onclick="checkQuiz()">Check My Answers</button>
+      <div id="quiz-result"></div>
+    </section>
+  </div>
+
+  <script>
+    // LENGKAPI 10 SOAL DI BAWAH INI (5 DARI UNIT 1 & 5 DARI UNIT 2)
+    // answer: 0 untuk opsi A, 1 untuk opsi B, 2 untuk opsi C, 3 untuk opsi D
+    const quizData = [
+      // --- 5 SOAL UNIT 1 ---
+      {
+        unit: "Unit 1",
+        question: "1. [Tulis soal pilihan ganda Unit 1 nomor 1 dari buku/latihanmu]",
+        options: ["A. [Opsi A]", "B. [Opsi B]", "C. [Opsi C]", "D. [Opsi D]"],
+        answer: 0
+      },
+      {
+        unit: "Unit 1",
+        question: "2. [Tulis soal pilihan ganda Unit 1 nomor 2]",
+        options: ["A. [Opsi A]", "B. [Opsi B]", "C. [Opsi C]", "D. [Opsi D]"],
+        answer: 1
+      },
+      {
+        unit: "Unit 1",
+        question: "3. [Tulis soal pilihan ganda Unit 1 nomor 3]",
+        options: ["A. [Opsi A]", "B. [Opsi B]", "C. [Opsi C]", "D. [Opsi D]"],
+        answer: 2
+      },
+      {
+        unit: "Unit 1",
+        question: "4. [Tulis soal pilihan ganda Unit 1 nomor 4]",
+        options: ["A. [Opsi A]", "B. [Opsi B]", "C. [Opsi C]", "D. [Opsi D]"],
+        answer: 0
+      },
+      {
+        unit: "Unit 1",
+        question: "5. [Tulis soal pilihan ganda Unit 1 nomor 5]",
+        options: ["A. [Opsi A]", "B. [Opsi B]", "C. [Opsi C]", "D. [Opsi D]"],
+        answer: 3
+      },
+      // --- 5 SOAL UNIT 2 ---
+      {
+        unit: "Unit 2",
+        question: "6. [Tulis soal pilihan ganda Unit 2 nomor 1 dari buku/latihanmu]",
+        options: ["A. [Opsi A]", "B. [Opsi B]", "C. [Opsi C]", "D. [Opsi D]"],
+        answer: 1
+      },
+      {
+        unit: "Unit 2",
+        question: "7. [Tulis soal pilihan ganda Unit 2 nomor 2]",
+        options: ["A. [Opsi A]", "B. [Opsi B]", "C. [Opsi C]", "D. [Opsi D]"],
+        answer: 0
+      },
+      {
+        unit: "Unit 2",
+        question: "8. [Tulis soal pilihan ganda Unit 2 nomor 3]",
+        options: ["A. [Opsi A]", "B. [Opsi B]", "C. [Opsi C]", "D. [Opsi D]"],
+        answer: 2
+      },
+      {
+        unit: "Unit 2",
+        question: "9. [Tulis soal pilihan ganda Unit 2 nomor 4]",
+        options: ["A. [Opsi A]", "B. [Opsi B]", "C. [Opsi C]", "D. [Opsi D]"],
+        answer: 3
+      },
+      {
+        unit: "Unit 2",
+        question: "10. [Tulis soal pilihan ganda Unit 2 nomor 5]",
+        options: ["A. [Opsi A]", "B. [Opsi B]", "C. [Opsi C]", "D. [Opsi D]"],
+        answer: 1
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+
+    quizData.forEach((item, index) => {
+      const div = document.createElement("div");
+      div.className = "quiz-item";
+      let optionsHTML = "";
+      item.options.forEach((opt, optIdx) => {
+        optionsHTML += `
+          <label>
+            <input type="radio" name="q${index}" value="${optIdx}"> ${opt}
+          </label>
+        `;
+      });
+      div.innerHTML = `
+        <p>[${item.unit}] ${item.question}</p>
+        ${optionsHTML}
+        <div id="fb-${index}" class="feedback"></div>
+      `;
+      quizContainer.appendChild(div);
+    });
+
+    function checkQuiz() {
+      let score = 0;
+      quizData.forEach((item, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        const fb = document.getElementById(`fb-${index}`);
+        if (!selected) {
+          fb.textContent = "Belum dijawab.";
+          fb.className = "feedback wrong";
+        } else if (parseInt(selected.value, 10) === item.answer) {
+          score++;
+          fb.textContent = "Benar!";
+          fb.className = "feedback correct";
+        } else {
+          fb.textContent = "Kurang tepat. Jawaban benar: " + item.options[item.answer];
+          fb.className = "feedback wrong";
+        }
+      });
+
+      const resultBox = document.getElementById("quiz-result");
+      resultBox.style.display = "block";
+      resultBox.style.background = score >= 7 ? "#dcfce7" : "#fef9c3";
+      resultBox.style.color = "#0f172a";
+      resultBox.textContent = `Skor Kamu: ${score} / ${quizData.length} (${score * 10}%)`;
+    }
+  </script>
+</body>
+                                 </html>
+                                 
